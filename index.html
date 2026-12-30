@@ -160,7 +160,7 @@ section { scroll-margin-top: 70px; }
 /* Contact */
 .doors { display: grid; gap: 14px; margin-top: clamp(40px, 7vh, 64px); }
 @media (min-width: 820px) { .doors { grid-template-columns: repeat(3, 1fr); } }
-.door { text-align: left; font: inherit; color: inherit; background: var(--surface); border: 1px solid var(--line); padding: 28px 24px 26px; display: grid; gap: 10px; cursor: pointer; transition: transform .3s, border-color .3s; }
+.door { text-align: left; text-decoration: none; font: inherit; color: inherit; background: var(--surface); border: 1px solid var(--line); padding: 28px 24px 26px; display: grid; gap: 10px; cursor: pointer; transition: transform .3s, border-color .3s; }
 .door:hover { transform: translateY(-4px); border-color: var(--gold); }
 .door .t { font-family: var(--f-mono); font-size: 10.5px; letter-spacing: .18em; text-transform: uppercase; color: var(--gold); }
 .door h3 { font-family: var(--f-dream); font-weight: 400; font-size: clamp(28px, 2.8vw, 40px); line-height: 1; }
@@ -276,11 +276,11 @@ footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; g
       <h2 class="h2 rv">This is only the beginning <em>of a series of projects.</em></h2>
       <p class="sub rv">Each one will give 5% of what it earns. None of them can be built alone.</p>
       <div class="doors">
-        <button class="door rv" type="button" data-door><span class="t">Partner</span><h3>Open a door</h3><p>A market, a network, a skill the next project needs.</p><span class="go">Partner with Salem →</span></button>
-        <button class="door rv" type="button" data-door style="--d:.06s"><span class="t">Invest</span><h3>Back the road</h3><p>Help Too Fresh To Waste grow, and the projects that follow it.</p><span class="go">Talk about investing →</span></button>
-        <button class="door rv" type="button" data-door style="--d:.12s"><span class="t">Build</span><h3>Build together</h3><p>Engineers, designers, dreamers who act.</p><span class="go">Join the next project →</span></button>
+        <a class="door rv" href="mailto:contact@toofreshtowaste.com?subject=Partnership%20with%20Salem"><span class="t">Partner</span><h3>Open a door</h3><p>A market, a network, a skill the next project needs.</p><span class="go">Partner with Salem →</span></a>
+        <a class="door rv" href="mailto:contact@toofreshtowaste.com?subject=Investing%20in%20your%20projects" style="--d:.06s"><span class="t">Invest</span><h3>Back the road</h3><p>Help Too Fresh To Waste grow, and the projects that follow it.</p><span class="go">Talk about investing →</span></a>
+        <a class="door rv" href="mailto:contact@toofreshtowaste.com?subject=Building%20together" style="--d:.12s"><span class="t">Build</span><h3>Build together</h3><p>Engineers, designers, dreamers who act.</p><span class="go">Join the next project →</span></a>
       </div>
-      <p class="note" id="doorNote" hidden>On the real site each door opens a short form that reaches Salem directly.</p>
+      <p class="note">Or write to <a href="mailto:contact@toofreshtowaste.com">contact@toofreshtowaste.com</a>, or find me on <a href="https://www.linkedin.com/in/salem-wachwacha-h/" target="_blank" rel="noopener">LinkedIn</a>.</p>
     </div>
   </section>
 
@@ -304,10 +304,6 @@ footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; g
   var top = document.getElementById('top');
   var onScroll = function () { top.classList.toggle('scrolled', window.scrollY > 8); };
   window.addEventListener('scroll', onScroll, { passive: true }); onScroll();
-
-  document.querySelectorAll('[data-door]').forEach(function (b) {
-    b.addEventListener('click', function () { document.getElementById('doorNote').hidden = false; });
-  });
 
   // Reveal and count-up (final values are already in the markup).
   var rv = document.querySelectorAll('.rv');
