@@ -1,0 +1,8 @@
+/* The language switcher, shared by both pages. */
+.langs { display: inline-flex; gap: 12px; align-items: baseline; font: 500 13px/1 "Hanken Grotesk", "Segoe UI", sans-serif; pointer-events: auto; }
+.langs a { color: inherit; opacity: .6; text-decoration: none; letter-spacing: .04em; text-transform: none; padding: 6px 0; font-size: 13px; transition: opacity .2s; }
+.langs a:hover { opacity: 1; }
+.langs a[aria-current] { opacity: 1; border-bottom: 1px solid currentColor; }
+.langs a[lang="ar"] { font-size: 16px; }
+/* Phones: only the languages you are not reading. */
+@media (max-width: 759px) { .langs a[aria-current] { display: none; } }

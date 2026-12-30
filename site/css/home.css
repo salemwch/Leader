@@ -1,15 +1,5 @@
-<!doctype html>
-<html lang="en">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="description" content="Salem Wachwacha, founder and full-stack engineer in Sousse, Tunisia. Creator of Too Fresh To Waste.">
-<style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style>
-<title>Salem Wachwacha</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300;1,400&family=Hanken+Grotesk:wght@300;400;500;600&family=JetBrains+Mono:wght@400&display=swap">
-<style>
+:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}
+
 /* Home: the professional page. Who, what was built, how, why, what next. Same language as the
    story page (serif for conviction, grotesk for facts, gold for the 5%), at daylight and at rest. */
 :root {
@@ -160,7 +150,7 @@ section { scroll-margin-top: 70px; }
 /* Contact */
 .doors { display: grid; gap: 14px; margin-top: clamp(40px, 7vh, 64px); }
 @media (min-width: 820px) { .doors { grid-template-columns: repeat(3, 1fr); } }
-.door { text-align: left; text-decoration: none; font: inherit; color: inherit; background: var(--surface); border: 1px solid var(--line); padding: 28px 24px 26px; display: grid; gap: 10px; cursor: pointer; transition: transform .3s, border-color .3s; }
+.door { text-align: start; text-decoration: none; font: inherit; color: inherit; background: var(--surface); border: 1px solid var(--line); padding: 28px 24px 26px; display: grid; gap: 10px; cursor: pointer; transition: transform .3s, border-color .3s; }
 .door:hover { transform: translateY(-4px); border-color: var(--gold); }
 .door .t { font-family: var(--f-mono); font-size: 10.5px; letter-spacing: .18em; text-transform: uppercase; color: var(--gold); }
 .door h3 { font-family: var(--f-dream); font-weight: 400; font-size: clamp(28px, 2.8vw, 40px); line-height: 1; }
@@ -176,199 +166,18 @@ footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; g
   .js .rv { opacity: 0; transform: translateY(22px); transition: opacity .9s cubic-bezier(.2, .7, .2, 1), transform .9s cubic-bezier(.2, .7, .2, 1); transition-delay: var(--d, 0s); }
   .js .rv.in { opacity: 1; transform: none; }
 }
-</style>
-</head>
-<body>
 
-<header class="top" id="top">
-  <div class="wrap">
-    <a class="brand" href="#hero">Salem Wachwacha</a>
-    <nav class="nav" aria-label="Sections">
-      <a class="hide-sm" href="#project">Work</a>
-      <a class="hide-sm" href="#builder">Builder</a>
-      <a href="story.html">My story</a>
-      <a class="pill" href="#contact">Contact</a>
-    </nav>
-  </div>
-</header>
+/* Phones: the story has its own button in the first screen, so the menu keeps room for the languages. */
+@media (max-width: 759px) { .nav { gap: 14px; } .nav .story-link { display: none; } .brand { letter-spacing: .18em; } }
 
-<main>
-
-  <section class="hero" id="hero" aria-label="Introduction">
-    <div class="wrap">
-      <div>
-        <p class="kicker rv">Founder &amp; Full-Stack Engineer · Sousse, Tunisia</p>
-        <h1 class="rv" style="--d:.08s"><span>Salem</span><span>Wachwacha</span></h1>
-        <p class="lede rv" style="--d:.16s">Before the founder, there was <em>a child with a big dream.</em> A child who believed that one idea, brought to life, could change the reality of many people.</p>
-        <div class="btns rv" style="--d:.24s">
-          <a class="btn primary" href="#project">See project 001</a>
-          <a class="btn" href="story.html">Read the story</a>
-        </div>
-      </div>
-      <figure class="mark rv" id="portrait" style="--d:.2s">
-        <canvas id="mark" aria-hidden="true"></canvas>
-        <img src="img/salem.png" alt="Portrait of Salem Wachwacha" width="500" height="500" decoding="async" fetchpriority="high">
-      </figure>
-    </div>
-  </section>
-
-
-  <section class="sec" id="project" aria-label="Project 001">
-    <div class="wrap">
-      <h2 class="h2 rv">From vision to execution: building a platform where <em>food waste becomes revenue.</em></h2>
-      <div class="p-grid">
-        <div class="p-aside rv">
-          <p class="num-big" aria-hidden="true">001</p>
-          <h3 class="p-title">Too Fresh To Waste</h3>
-          <a class="site" href="https://toofreshtowaste.com" target="_blank" rel="noopener">toofreshtowaste.com ↗</a>
-        </div>
-        <div class="p-body">
-          <p class="p-why rv">So much good food thrown away in Tunisia, while families could afford less every month. A place where families eat well for less, <em>and where businesses make more revenue.</em></p>
-          <p class="p-desc rv">A marketplace that gives unsold food a second life: shops sell what is left at a fair price, people eat well for less, and 5% of the platform's share goes to families in need.</p>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <section class="sec alt" id="builder" aria-label="The builder">
-    <div class="wrap">
-      <p class="label rv">The builder</p>
-      <h2 class="h2 rv">Self-taught. <em>So the work has to speak.</em></h2>
-      <p class="sub rv">Every line of Too Fresh To Waste was designed and written from scratch. Some of the decisions behind it, and why.</p>
-      <div class="decisions">
-        <div class="dec rv"><span class="n">01</span><h3>One codebase, three apps</h3><p>The server, the website and the Android app live in one repository and share their types, so a rule is written once and every app follows it.</p><small>Turborepo · pnpm · TypeScript</small></div>
-        <div class="dec rv"><span class="n">02</span><h3>The 5% is code, not a promise</h3><p>The server computes every donation itself, from the platform's share of each order. Nobody types it in by hand.</p><small>donations.service.ts</small></div>
-        <div class="dec rv"><span class="n">03</span><h3>Sign-in keys that cannot be forged</h3><p>Tokens are signed with asymmetric keys. Only the server holds the private one; anything that checks a token holds a key that can create nothing.</p><small>ES256</small></div>
-        <div class="dec rv"><span class="n">04</span><h3>Tested on a real database</h3><p>Database tests run against a real MongoDB replica set, not imitations of it, so they fail where production would.</p><small>1,051 test files · Jest</small></div>
-        <div class="dec rv"><span class="n">05</span><h3>Tests that are tested</h3><p>Mutation testing breaks the code on purpose, to prove the tests would notice.</p><small>StrykerJS</small></div>
-        <div class="dec rv"><span class="n">06</span><h3>Arabic from day one</h3><p>English, French and Arabic, right to left included, on the website and in the app.</p><small>en · fr · ar</small></div>
-      </div>
-      <p class="stack rv">TypeScript · NestJS 11 · Next.js 16 · React Native 0.87 · MongoDB · Redis</p>
-    </div>
-  </section>
-
-  <section class="sec rule" id="rule" aria-label="The rule">
-    <div class="wrap">
-      <p class="five rv" aria-hidden="true">5%</p>
-      <div>
-        <p class="label rv">The mission</p>
-        <h2 class="h2 rv">Every project gives <em>5% of what it earns.</em></h2>
-        <p class="sub rv">To children, to women, to the elderly. So a child can study and stay in school, a parent can find work, and a family can leave poverty behind. In Too Fresh To Waste, the 5% funds these goals, in this order:</p>
-        <ul class="goals rv" aria-label="Donation goals, in order">
-          <li>T-shirts</li><li>Pants</li><li>Shoes</li><li>Children's studies</li><li>Medicine</li>
-        </ul>
-      </div>
-    </div>
-  </section>
-
-  <section class="teaser" id="story" aria-label="The story">
-    <div class="wrap">
-      <p class="kicker rv">The story behind it</p>
-      <h2 class="rv">From 550 dinars a month <em>to project 001.</em></h2>
-      <p class="rv">I left school in ninth grade, worked as an electrician, and learned to code while living on 100 dinars a month. This is how the first project came to be, told the way it happened.</p>
-      <a class="btn rv" href="story.html">Read the story →</a>
-    </div>
-  </section>
-
-  <section class="sec" id="contact" aria-label="Contact">
-    <div class="wrap">
-      <p class="label rv">What comes next</p>
-      <h2 class="h2 rv">This is only the beginning <em>of a series of projects.</em></h2>
-      <p class="sub rv">Each one will give 5% of what it earns. None of them can be built alone.</p>
-      <div class="doors">
-        <a class="door rv" href="mailto:contact@toofreshtowaste.com?subject=Partnership%20with%20Salem"><span class="t">Partner</span><h3>Open a door</h3><p>A market, a network, a skill the next project needs.</p><span class="go">Partner with Salem →</span></a>
-        <a class="door rv" href="mailto:contact@toofreshtowaste.com?subject=Investing%20in%20your%20projects" style="--d:.06s"><span class="t">Invest</span><h3>Back the road</h3><p>Help Too Fresh To Waste grow, and the projects that follow it.</p><span class="go">Talk about investing →</span></a>
-        <a class="door rv" href="mailto:contact@toofreshtowaste.com?subject=Building%20together" style="--d:.12s"><span class="t">Build</span><h3>Build together</h3><p>Engineers, designers, dreamers who act.</p><span class="go">Join the next project →</span></a>
-      </div>
-      <p class="note">Or write to <a href="mailto:contact@toofreshtowaste.com">contact@toofreshtowaste.com</a>, or find me on <a href="https://www.linkedin.com/in/salem-wachwacha-h/" target="_blank" rel="noopener">LinkedIn</a>.</p>
-    </div>
-  </section>
-
-</main>
-
-<footer>
-  <div class="wrap">
-    <span>Salem Wachwacha · Sousse, Tunisia</span>
-    <span>Every figure is dated and sourced · <a href="story.html">My story</a></span>
-  </div>
-</footer>
-
-<script>
-(function () {
-  var root = document.documentElement;
-  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  root.classList.add('js');
-  var clamp = function (v, a, b) { return Math.min(b, Math.max(a, v)); };
-  var ease = function (t) { return t < .5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2; };
-
-  var top = document.getElementById('top');
-  var onScroll = function () { top.classList.toggle('scrolled', window.scrollY > 8); };
-  window.addEventListener('scroll', onScroll, { passive: true }); onScroll();
-
-  // Reveal and count-up (final values are already in the markup).
-  var rv = document.querySelectorAll('.rv');
-  if (reduce || !('IntersectionObserver' in window)) {
-    rv.forEach(function (el) { el.classList.add('in'); });
-  } else {
-    var io = new IntersectionObserver(function (entries) {
-      entries.forEach(function (en) {
-        if (!en.isIntersecting) return;
-        en.target.classList.add('in'); io.unobserve(en.target);
-        en.target.querySelectorAll('[data-count]').forEach(function (el) {
-          var end = +el.dataset.count, t0 = performance.now();
-          (function tick(now) {
-            var k = ease(clamp((now - t0) / 1500, 0, 1));
-            el.textContent = Math.round(end * k).toLocaleString('en-US');
-            if (k < 1) requestAnimationFrame(tick);
-          })(t0);
-        });
-      });
-    }, { threshold: .2, rootMargin: '0px 0px -6% 0px' });
-    rv.forEach(function (el) { io.observe(el); });
-  }
-
-  // The halo behind the portrait: points of light that gather into a rising sun, the dawn of the story page.
-  var fig = document.getElementById('portrait');
-  var cv = document.getElementById('mark');
-  var ctx = cv.getContext('2d');
-  var S = 0, DPR = 1, pts = [], t0 = 0, visible = true, mx = -999, my = -999;
-  function build() {
-    DPR = Math.min(window.devicePixelRatio || 1, 2);
-    S = cv.clientWidth || 300;
-    cv.width = Math.round(S * DPR); cv.height = Math.round(S * DPR);
-    ctx.setTransform(DPR, 0, 0, DPR, 0, 0);
-    var next = [], n = Math.round(S * 1.6), cx = S / 2, cy = S * .42, R = S * .4;
-    for (var i = 0; i < n; i++) {
-      var ang = Math.random() * 6.283, band = Math.pow(Math.random(), 2.2);
-      var r = R * (1 - band * .55) + (Math.random() - .5) * S * .012;
-      next.push({ tx: cx + Math.cos(ang) * r, ty: cy + Math.sin(ang) * r, sx: Math.random() * S, sy: Math.random() * S, a: (.35 + Math.random() * .65) * (1 - band * .7), ph: Math.random() * 6.283, sp: .5 + Math.random() * 1.5, s: .9 + Math.random() * 1.3 });
-    }
-    pts = next; t0 = performance.now();
-  }
-  function draw(t) {
-    var gold = getComputedStyle(root).getPropertyValue('--gold').trim() || '#9A6B28';
-    ctx.clearRect(0, 0, S, S); ctx.fillStyle = gold;
-    var k = reduce ? 1 : ease(clamp((t - t0 - 500) / 2600, 0, 1));
-    for (var i = 0; i < pts.length; i++) {
-      var p = pts[i];
-      var x = p.sx + (p.tx - p.sx) * k + Math.sin(t * .0004 * p.sp + p.ph) * 1.2;
-      var y = p.sy + (p.ty - p.sy) * k;
-      var dx = x - mx, dy = y - my, dd = dx * dx + dy * dy;
-      if (dd < 3600) { var d = Math.sqrt(dd) || 1, f = 1 - d / 60; x += dx / d * f * 10; y += dy / d * f * 10; }
-      ctx.globalAlpha = p.a * (reduce ? .85 : .55 + .45 * Math.sin(t * .0016 * p.sp + p.ph));
-      ctx.fillRect(x - p.s / 2, y - p.s / 2, p.s, p.s);
-    }
-    ctx.globalAlpha = 1;
-  }
-  function loop(t) { if (visible && !document.hidden) draw(t); if (!reduce) requestAnimationFrame(loop); }
-  build();
-  var rt = null;
-  window.addEventListener('resize', function () { clearTimeout(rt); rt = setTimeout(function () { build(); if (reduce) draw(performance.now()); }, 150); });
-  fig.addEventListener('pointermove', function (e) { var r = cv.getBoundingClientRect(); mx = e.clientX - r.left; my = e.clientY - r.top; });
-  fig.addEventListener('pointerleave', function () { mx = my = -999; });
-  if ('IntersectionObserver' in window) new IntersectionObserver(function (en) { visible = en[0].isIntersecting; }).observe(cv);
-  if (reduce) { draw(performance.now()); } else requestAnimationFrame(loop);
-})();
-</script>
-
-</body></html>
+/* Arabic: letters join, so no letter spacing and no slanted type; its script needs taller lines. */
+:root[lang="ar"] { --f-dream: "Amiri", "Noto Naskh Arabic", serif; --f-act: "IBM Plex Sans Arabic", "Segoe UI", system-ui, sans-serif; --f-mono: var(--f-act); }
+:root[lang="ar"] body * { letter-spacing: 0; font-style: normal; }
+:root[lang="ar"] .brand { font-family: "Hanken Grotesk", sans-serif; letter-spacing: .18em; }
+:root[lang="ar"] :is(.hero h1, .num-big, .five) { font-family: "Cormorant Garamond", Georgia, serif; }
+:root[lang="ar"] .five, :root[lang="ar"] .p-title { font-style: italic; }
+:root[lang="ar"] .p-title { font-family: "Cormorant Garamond", Georgia, serif; }
+:root[lang="ar"] :is(.h2, .teaser h2) { line-height: 1.4; font-size: clamp(34px, 4.4vw, 66px); }
+:root[lang="ar"] .p-why { line-height: 1.7; }
+:root[lang="ar"] :is(.dec h3, .door h3) { line-height: 1.5; }
+:root[lang="ar"] :is(.kicker, .label, .goals li, .dec small, .door .t, .stack, footer .wrap) { font-size: 13px; }

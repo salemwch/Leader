@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="{{lang}}" dir="{{dir}}">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="{{home.description}}">
+<title>{{home.title}}</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300;1,400&family=Hanken+Grotesk:wght@300;400;500;600&family=JetBrains+Mono:wght@400&display=swap">
+{{arabicFonts}}{{alternates}}<link rel="stylesheet" href="{{base}}css/home.css">
+<link rel="stylesheet" href="{{base}}css/languages.css">
+</head>
+<body>
+
+<header class="top" id="top">
+  <div class="wrap">
+    <a class="brand" href="#hero">{{home.title}}</a>
+    <nav class="nav" aria-label="{{home.navLabel}}">
+      <a class="hide-sm" href="#project">{{home.navWork}}</a>
+      <a class="hide-sm" href="#builder">{{home.navBuilder}}</a>
+      <a class="story-link" href="story.html">{{home.myStory}}</a>
+      <a class="pill" href="#contact">{{home.contact}}</a>
+      {{languages}}
+    </nav>
+  </div>
+</header>
+
+<main>
+
+  <section class="hero" id="hero" aria-label="{{home.introLabel}}">
+    <div class="wrap">
+      <div>
+        <p class="kicker rv">{{home.kicker}}</p>
+        <h1 class="rv" style="--d:.08s"><span>Salem</span><span>Wachwacha</span></h1>
+        <p class="lede rv" style="--d:.16s">{{home.lede}}</p>
+        <div class="btns rv" style="--d:.24s">
+          <a class="btn primary" href="#project">{{home.seeProject}}</a>
+          <a class="btn" href="story.html">{{home.readStory}}</a>
+        </div>
+      </div>
+      <figure class="mark rv" id="portrait" style="--d:.2s">
+        <canvas id="mark" aria-hidden="true"></canvas>
+        <img src="{{base}}img/salem.png" alt="{{home.portraitAlt}}" width="500" height="500" decoding="async" fetchpriority="high">
+      </figure>
+    </div>
+  </section>
+
+
+  <section class="sec" id="project" aria-label="{{home.projectLabel}}">
+    <div class="wrap">
+      <h2 class="h2 rv">{{home.projectTitle}}</h2>
+      <div class="p-grid">
+        <div class="p-aside rv">
+          <p class="num-big" aria-hidden="true">001</p>
+          <h3 class="p-title">Too Fresh To Waste</h3>
+          <a class="site" href="https://toofreshtowaste.com" target="_blank" rel="noopener">toofreshtowaste.com ↗</a>
+        </div>
+        <div class="p-body">
+          <p class="p-why rv">{{home.projectWhy}}</p>
+          <p class="p-desc rv">{{home.projectDesc}}</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec alt" id="builder" aria-label="{{home.builderLabel}}">
+    <div class="wrap">
+      <p class="label rv">{{home.builderLabel}}</p>
+      <h2 class="h2 rv">{{home.builderTitle}}</h2>
+      <p class="sub rv">{{home.builderSub}}</p>
+      <div class="decisions">
+        <div class="dec rv"><span class="n">01</span><h3>{{home.d1Title}}</h3><p>{{home.d1Text}}</p><small>Turborepo · pnpm · TypeScript</small></div>
+        <div class="dec rv"><span class="n">02</span><h3>{{home.d2Title}}</h3><p>{{home.d2Text}}</p><small>donations.service.ts</small></div>
+        <div class="dec rv"><span class="n">03</span><h3>{{home.d3Title}}</h3><p>{{home.d3Text}}</p><small>ES256</small></div>
+        <div class="dec rv"><span class="n">04</span><h3>{{home.d4Title}}</h3><p>{{home.d4Text}}</p><small>{{home.d4Note}}</small></div>
+        <div class="dec rv"><span class="n">05</span><h3>{{home.d5Title}}</h3><p>{{home.d5Text}}</p><small>StrykerJS</small></div>
+        <div class="dec rv"><span class="n">06</span><h3>{{home.d6Title}}</h3><p>{{home.d6Text}}</p><small>en · fr · ar</small></div>
+      </div>
+      <p class="stack rv">TypeScript · NestJS 11 · Next.js 16 · React Native 0.87 · MongoDB · Redis</p>
+    </div>
+  </section>
+
+  <section class="sec rule" id="rule" aria-label="{{home.ruleLabel}}">
+    <div class="wrap">
+      <p class="five rv" aria-hidden="true">5%</p>
+      <div>
+        <p class="label rv">{{home.mission}}</p>
+        <h2 class="h2 rv">{{home.ruleTitle}}</h2>
+        <p class="sub rv">{{home.ruleSub}}</p>
+        <ul class="goals rv" aria-label="{{home.goalsLabel}}">
+          <li>{{home.goal1}}</li><li>{{home.goal2}}</li><li>{{home.goal3}}</li><li>{{home.goal4}}</li><li>{{home.goal5}}</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="teaser" id="story" aria-label="{{home.storyLabel}}">
+    <div class="wrap">
+      <p class="kicker rv">{{home.storyKicker}}</p>
+      <h2 class="rv">{{home.storyTitle}}</h2>
+      <p class="rv">{{home.storyText}}</p>
+      <a class="btn rv" href="story.html">{{home.readStoryArrow}}</a>
+    </div>
+  </section>
+
+  <section class="sec" id="contact" aria-label="{{home.contact}}">
+    <div class="wrap">
+      <p class="label rv">{{home.next}}</p>
+      <h2 class="h2 rv">{{home.nextTitle}}</h2>
+      <p class="sub rv">{{home.nextSub}}</p>
+      <div class="doors">
+        <a class="door rv" href="mailto:contact@toofreshtowaste.com?subject={{url:home.partnerSubject}}"><span class="t">{{home.partner}}</span><h3>{{home.partnerTitle}}</h3><p>{{home.partnerText}}</p><span class="go">{{home.partnerGo}}</span></a>
+        <a class="door rv" href="mailto:contact@toofreshtowaste.com?subject={{url:home.investSubject}}" style="--d:.06s"><span class="t">{{home.invest}}</span><h3>{{home.investTitle}}</h3><p>{{home.investText}}</p><span class="go">{{home.investGo}}</span></a>
+        <a class="door rv" href="mailto:contact@toofreshtowaste.com?subject={{url:home.buildSubject}}" style="--d:.12s"><span class="t">{{home.build}}</span><h3>{{home.buildTitle}}</h3><p>{{home.buildText}}</p><span class="go">{{home.buildGo}}</span></a>
+      </div>
+      <p class="note">{{home.writeTo}} <a href="mailto:contact@toofreshtowaste.com">contact@toofreshtowaste.com</a>{{home.orFindMe}} <a href="https://www.linkedin.com/in/salem-wachwacha-h/" target="_blank" rel="noopener">LinkedIn</a>.</p>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>{{home.footerPlace}}</span>
+    <a href="story.html">{{home.myStory}}</a>
+  </div>
+</footer>
+
+<script src="{{base}}js/home.js"></script>
+
+</body></html>

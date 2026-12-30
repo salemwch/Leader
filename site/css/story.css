@@ -1,0 +1,144 @@
+/* The story page: a memoir told in Salem's own words, read like a book at night.
+   A fixed sky (canvas) sits behind: one light through the hard years, people arrive with the call,
+   the stars form 5%, dawn rises when the dream becomes real, and it closes in morning light.
+   One visual world, so colors are set explicitly and driven by scroll, not by the viewer's theme. */
+:root {
+  --night: #06070D;
+  --gold: #D2A55B;
+  --gold-deep: #94692A;
+  --bg: #06070D;
+  --ink: #EEE4D1;
+  --muted: rgba(238, 228, 209, .62);
+  --line: rgba(238, 228, 209, .18);
+  --accent: #D2A55B;
+  --dawn: 0;
+  --f-dream: "Cormorant Garamond", "Iowan Old Style", Georgia, serif;
+  --f-act: "Hanken Grotesk", "Segoe UI", system-ui, sans-serif;
+  --f-mono: "JetBrains Mono", ui-monospace, Consolas, monospace;
+  --f-ar: "Amiri", "Noto Naskh Arabic", "Segoe UI", serif;
+  --f-sign: "Mrs Saint Delafield", "Segoe Script", cursive;
+  --gutter-l: max(20px, env(safe-area-inset-left, 0px));
+  --gutter-r: max(20px, env(safe-area-inset-right, 0px));
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+html { background: var(--bg); }
+body { margin: 0; background: var(--bg); color: var(--ink); font-family: var(--f-act); font-weight: 300; font-size: 17px; line-height: 1.6; -webkit-font-smoothing: antialiased; overflow-x: clip; }
+h1, h2, h3, p { margin: 0; }
+a { color: inherit; }
+:focus-visible { outline: 1.5px solid var(--gold); outline-offset: 4px; }
+::selection { background: var(--gold); color: var(--night); }
+
+/* ---------- Fixed layers ---------- */
+#sky { position: fixed; inset: 0; width: 100%; height: 100%; z-index: 0; pointer-events: none; }
+.dawn-glow { position: fixed; inset: 0; z-index: 0; pointer-events: none; opacity: var(--dawn);
+  background: radial-gradient(120% 70% at 50% 110%, rgba(232, 160, 96, .55), rgba(232, 160, 96, 0) 60%); }
+.grain { position: fixed; inset: -50%; z-index: 60; pointer-events: none; opacity: .05;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"); }
+.top { position: fixed; top: 0; left: 0; right: 0; z-index: 40;
+  padding: calc(env(safe-area-inset-top, 0px) + 18px) var(--gutter-r) 18px var(--gutter-l);
+  display: flex; justify-content: space-between; align-items: baseline; gap: 16px; pointer-events: none; }
+.top a { pointer-events: auto; text-decoration: none; font-size: 12px; letter-spacing: .34em; text-transform: uppercase; font-weight: 500; }
+.top .chap { font-family: var(--f-mono); font-size: 11px; letter-spacing: .12em; text-transform: uppercase; color: var(--muted); text-align: end; }
+.progress { position: fixed; top: env(safe-area-inset-top, 0px); left: 0; right: 0; height: 1px; z-index: 41; background: var(--gold); transform-origin: left; transform: scaleX(var(--prog, 0)); }
+
+/* ---------- Pinned scenes (the few cinematic moments) ---------- */
+main { position: relative; z-index: 10; }
+.scene { position: relative; }
+.stick { position: relative; min-height: 100svh; display: grid; padding: 16vh var(--gutter-r) 12vh var(--gutter-l); }
+.cine .scene { height: var(--len, 250vh); }
+.cine .stick { position: sticky; top: 0; height: 100svh; min-height: 0; overflow: hidden; padding-block: 0; }
+.cine .layer { grid-area: 1 / 1; }
+.inner { width: 100%; max-width: 1180px; margin: 0 auto; }
+.kicker { font-family: var(--f-mono); font-size: 11px; letter-spacing: .2em; text-transform: uppercase; color: var(--muted); }
+
+.open-a { align-self: end; display: grid; gap: 18px; padding-bottom: 15vh; }
+.open-h { font-family: var(--f-dream); font-weight: 300; font-style: italic; font-size: clamp(46px, 8vw, 132px); line-height: .96; letter-spacing: -.022em; max-width: 13ch; text-wrap: balance; }
+.open-h .w { display: inline-block; }
+.open-b { align-self: end; text-align: center; display: grid; gap: 16px; justify-items: center; padding-bottom: 14vh; }
+.promise-ar { font-family: var(--f-ar); font-size: clamp(30px, 4.6vw, 66px); line-height: 1.5; color: var(--gold); }
+.promise-en { font-family: var(--f-dream); font-style: italic; font-weight: 300; font-size: clamp(22px, 2.6vw, 36px); }
+.cue { position: absolute; left: 0; right: 0; bottom: calc(env(safe-area-inset-bottom, 0px) + 26px); display: grid; justify-items: center; gap: 10px; font-family: var(--f-mono); font-size: 10px; letter-spacing: .3em; text-transform: uppercase; color: var(--muted); }
+.cue i { width: 1px; height: 44px; background: linear-gradient(var(--muted), transparent); }
+
+.rule-text { align-self: end; text-align: center; display: grid; gap: 14px; padding-bottom: 13vh; justify-items: center; }
+.rule-line { font-family: var(--f-dream); font-size: clamp(24px, 2.8vw, 38px); line-height: 1.25; max-width: 30ch; text-wrap: balance; }
+.rule-line b { font-weight: 500; color: var(--gold); }
+.rule-sub { font-size: clamp(16px, 1.5vw, 19px); color: var(--muted); max-width: 44ch; }
+.five { display: block; font-family: var(--f-dream); font-weight: 300; font-style: italic; font-size: clamp(160px, 34vw, 420px); line-height: .8; color: var(--gold); text-align: center; }
+.cine .five { visibility: hidden; height: 0; }
+
+.dawn-wrap { align-self: center; display: grid; gap: 18px; }
+.dawn-h { font-size: clamp(50px, 10vw, 170px); line-height: .92; letter-spacing: -.03em; }
+.dawn-h .dream { display: block; font-family: var(--f-dream); font-weight: 300; font-style: italic; }
+.dawn-h .act { display: block; font-weight: 300; text-transform: uppercase; letter-spacing: -.04em; font-size: .74em; }
+
+.sig-wrap { align-self: center; display: grid; gap: 18px; justify-items: center; text-align: center; }
+.see { font-family: var(--f-dream); font-weight: 300; font-style: italic; font-size: clamp(32px, 4.4vw, 64px); line-height: 1.05; }
+.see-ar { font-family: var(--f-ar); font-size: clamp(22px, 2.6vw, 34px); color: var(--gold-deep); line-height: 1.6; }
+.sig { font-family: var(--f-sign); font-size: clamp(84px, 12vw, 180px); line-height: 1.3; color: var(--gold-deep); padding: .05em .35em; }
+.role { font-size: 12px; letter-spacing: .3em; text-transform: uppercase; color: var(--muted); }
+.ctas { display: flex; flex-wrap: wrap; gap: 12px; justify-content: center; margin-top: 6px; }
+.btn { font: 500 14px/1 var(--f-act); letter-spacing: .04em; padding: 16px 26px; border-radius: 999px; border: 1px solid var(--ink); color: var(--ink); text-decoration: none; transition: transform .3s; }
+.btn:hover { transform: translateY(-2px); }
+.btn.primary { background: var(--gold-deep); border-color: var(--gold-deep); color: #FBF6EC; }
+
+/* ---------- Chapters (the memoir, read like a book) ---------- */
+.chapter { position: relative; padding: clamp(90px, 16vh, 170px) var(--gutter-r) clamp(40px, 8vh, 90px) var(--gutter-l); }
+.ch-grid { display: grid; gap: 18px; max-width: 1100px; margin: 0 auto; }
+@media (min-width: 900px) { .ch-grid { grid-template-columns: 220px 1fr; column-gap: 60px; } }
+.ch-meta { display: grid; gap: 10px; align-content: start; }
+@media (min-width: 900px) { .ch-meta { position: sticky; top: 120px; align-self: start; } }
+.ch-no { font-family: var(--f-mono); font-size: 11px; letter-spacing: .2em; text-transform: uppercase; color: var(--accent); }
+.ch-when { font-family: var(--f-mono); font-size: 11px; letter-spacing: .16em; text-transform: uppercase; color: var(--muted); }
+.ch-body { display: grid; gap: 1.1em; max-width: 34em; }
+.ch-title { font-family: var(--f-dream); font-weight: 300; font-size: clamp(40px, 5.4vw, 78px); line-height: 1; letter-spacing: -.02em; margin-bottom: .25em; text-wrap: balance; }
+.ch-body p { font-family: var(--f-dream); font-weight: 400; font-size: clamp(21px, 1.9vw, 25px); line-height: 1.55; text-wrap: pretty; }
+.ch-body p.lead::first-letter { font-size: 3.1em; float: left; line-height: .82; padding: .06em .1em 0 0; color: var(--accent); font-weight: 300; }
+.pull { margin: .6em 0; padding-block: .2em; padding-inline-start: 22px; border-inline-start: 1.5px solid var(--accent); }
+.pull q, .pull strong { display: block; font-family: var(--f-dream); font-style: italic; font-weight: 300; font-size: clamp(32px, 4.2vw, 60px); line-height: 1.08; letter-spacing: -.01em; quotes: "“" "”"; text-wrap: balance; }
+.pull strong { font-style: normal; color: var(--accent); }
+.pull cite { display: block; margin-top: 12px; font-family: var(--f-mono); font-style: normal; font-size: 11px; letter-spacing: .16em; text-transform: uppercase; color: var(--muted); }
+
+.budget-fig { margin: .8em 0; display: grid; gap: 12px; }
+.budget-fig figcaption { font-family: var(--f-mono); font-size: 11px; letter-spacing: .16em; text-transform: uppercase; color: var(--muted); }
+.budget { display: flex; gap: 6px; width: 100%; }
+.seg { flex: var(--w) 1 0; min-width: 0; position: relative; padding-top: 16px; display: grid; gap: 2px; }
+.seg::before { content: ""; position: absolute; left: 0; right: 0; top: 0; height: 3px; background: var(--c); transform-origin: left; transform: scaleX(var(--s, 1)); transition: transform 1.1s cubic-bezier(.2, .7, .2, 1); transition-delay: var(--sd, 0s); }
+.seg b { font-family: var(--f-dream); font-weight: 300; font-size: clamp(34px, 4.2vw, 58px); line-height: 1; font-variant-numeric: lining-nums; }
+.seg span { font-size: 13px; color: var(--muted); line-height: 1.3; }
+.seg.live b { color: var(--gold); }
+.js .budget-fig:not(.in) .seg { --s: 0; }
+
+footer { position: relative; z-index: 10; padding: 28px var(--gutter-r) calc(env(safe-area-inset-bottom, 0px) + 28px) var(--gutter-l); display: flex; flex-wrap: wrap; justify-content: space-between; gap: 10px; font-family: var(--f-mono); font-size: 11px; color: var(--muted); letter-spacing: .04em; border-top: 1px solid var(--line); }
+
+@media (prefers-reduced-motion: no-preference) {
+  .cine .open-h .w { animation: word 1.6s cubic-bezier(.2, .7, .2, 1) both; animation-delay: calc(.5s + var(--i) * .11s); }
+  .cine .cue i { animation: drip 2.4s ease-in-out infinite; transform-origin: top; }
+  .js .rv { opacity: 0; transform: translateY(18px); transition: opacity 1s cubic-bezier(.2, .7, .2, 1), transform 1s cubic-bezier(.2, .7, .2, 1); }
+  .js .rv.in { opacity: 1; transform: none; }
+}
+@keyframes word { from { opacity: 0; transform: translateY(.3em); filter: blur(10px); } to { opacity: 1; transform: none; filter: blur(0); } }
+@keyframes drip { 0% { transform: scaleY(0); } 50% { transform: scaleY(1); } 100% { transform: scaleY(1); opacity: 0; } }
+.cine { scroll-behavior: smooth; }
+
+.top > a { white-space: nowrap; }
+.top-end { display: flex; align-items: baseline; gap: 22px; }
+@media (max-width: 599px) { .top-end { flex-direction: column; align-items: flex-end; gap: 6px; } .top > a { letter-spacing: .18em; } }
+
+/* Arabic: letters join, so no letter spacing, slant or drop cap; its script needs taller lines. */
+:root[lang="ar"] { --f-dream: "Amiri", "Noto Naskh Arabic", serif; --f-act: "IBM Plex Sans Arabic", "Segoe UI", system-ui, sans-serif; --f-mono: var(--f-act); }
+:root[lang="ar"] body * { letter-spacing: 0; font-style: normal; }
+:root[lang="ar"] .top > a { font-family: "Hanken Grotesk", sans-serif; letter-spacing: .18em; }
+:root[lang="ar"] .five { font-family: "Cormorant Garamond", Georgia, serif; font-style: italic; }
+:root[lang="ar"] .open-h { font-size: clamp(44px, 7vw, 112px); line-height: 1.35; }
+:root[lang="ar"] .dawn-h { font-size: clamp(44px, 8vw, 132px); line-height: 1.4; }
+:root[lang="ar"] .dawn-h .act { font-size: 1em; font-family: var(--f-dream); }
+:root[lang="ar"] .ch-title { font-size: clamp(36px, 4.6vw, 66px); line-height: 1.4; }
+:root[lang="ar"] .ch-body p { line-height: 1.95; }
+:root[lang="ar"] .ch-body p.lead::first-letter { font-size: inherit; float: none; line-height: inherit; padding: 0; color: inherit; }
+:root[lang="ar"] .pull :is(q, strong) { font-size: clamp(28px, 3.6vw, 50px); line-height: 1.6; quotes: "«" "»"; }
+:root[lang="ar"] :is(.rule-line, .see) { line-height: 1.6; }
+:root[lang="ar"] :is(.kicker, .chap, .ch-no, .ch-when, .cue, .role, .pull cite, .budget-fig figcaption, footer) { font-size: 13px; }
+:root[dir="rtl"] .progress, :root[dir="rtl"] .seg::before { transform-origin: right; }
+:root[lang="fr"] .pull q { quotes: "«\00a0" "\00a0»"; }
