@@ -1,0 +1,378 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="Salem Wachwacha, founder and full-stack engineer in Sousse, Tunisia. Creator of Too Fresh To Waste.">
+<style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style>
+<title>Salem Wachwacha</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300;1,400&family=Hanken+Grotesk:wght@300;400;500;600&family=JetBrains+Mono:wght@400&display=swap">
+<style>
+/* Home: the professional page. Who, what was built, how, why, what next. Same language as the
+   story page (serif for conviction, grotesk for facts, gold for the 5%), at daylight and at rest. */
+:root {
+  --bg: #F3EFE7;
+  --surface: #EAE4D8;
+  --ink: #17150F;
+  --muted: rgba(23, 21, 15, .62);
+  --line: rgba(23, 21, 15, .14);
+  --gold: #9A6B28;
+  --gold-soft: #D2A55B;
+  --on-gold: #FBF6EC;
+  --night: #06070D;
+  --night-ink: #EEE4D1;
+  --code-bg: #12120F;
+  --code-ink: #E9E1CF;
+  --code-dim: #8C8676;
+  --ok: #4E7F46;
+  --f-dream: "Cormorant Garamond", "Iowan Old Style", Georgia, serif;
+  --f-act: "Hanken Grotesk", "Segoe UI", system-ui, sans-serif;
+  --f-mono: "JetBrains Mono", ui-monospace, Consolas, monospace;
+  --gutter-l: max(20px, env(safe-area-inset-left, 0px));
+  --gutter-r: max(20px, env(safe-area-inset-right, 0px));
+  color-scheme: light;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #0B0C12; --surface: #15161D; --ink: #EEE4D1; --muted: rgba(238, 228, 209, .62); --line: rgba(238, 228, 209, .15);
+    --gold: #D2A55B; --on-gold: #0B0C12; --ok: #7FB373; color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #0B0C12; --surface: #15161D; --ink: #EEE4D1; --muted: rgba(238, 228, 209, .62); --line: rgba(238, 228, 209, .15);
+  --gold: #D2A55B; --on-gold: #0B0C12; --ok: #7FB373; color-scheme: dark;
+}
+* { box-sizing: border-box; }
+html { background: var(--bg); scroll-behavior: smooth; }
+body { margin: 0; background: var(--bg); color: var(--ink); font-family: var(--f-act); font-weight: 300; font-size: 17px; line-height: 1.6; -webkit-font-smoothing: antialiased; overflow-x: clip; }
+h1, h2, h3, p { margin: 0; text-wrap: balance; }
+a { color: inherit; }
+:focus-visible { outline: 1.5px solid var(--gold); outline-offset: 4px; }
+::selection { background: var(--gold-soft); color: var(--night); }
+.wrap { width: 100%; max-width: 1200px; margin: 0 auto; padding: 0 var(--gutter-r) 0 var(--gutter-l); }
+.kicker { font-family: var(--f-mono); font-size: 11px; letter-spacing: .2em; text-transform: uppercase; color: var(--muted); }
+.serif { font-family: var(--f-dream); font-weight: 300; }
+em { font-style: italic; }
+
+/* Header */
+.top { position: sticky; top: 0; z-index: 20; background: color-mix(in srgb, var(--bg) 86%, transparent); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); border-bottom: 1px solid transparent; transition: border-color .3s; }
+.top.scrolled { border-bottom-color: var(--line); }
+.top .wrap { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding-top: calc(env(safe-area-inset-top, 0px) + 16px); padding-bottom: 16px; }
+.brand { font-size: 12px; letter-spacing: .34em; text-transform: uppercase; font-weight: 500; text-decoration: none; white-space: nowrap; }
+.nav { display: flex; gap: 26px; align-items: center; font-size: 14px; }
+.nav a { text-decoration: none; color: var(--muted); transition: color .2s; }
+.nav a:hover { color: var(--ink); }
+.nav .hide-sm { display: none; }
+@media (min-width: 760px) { .nav .hide-sm { display: inline; } }
+.nav .pill { color: var(--ink); border: 1px solid var(--line); border-radius: 999px; padding: 8px 16px; }
+
+/* Buttons */
+.btns { display: flex; flex-wrap: wrap; gap: 12px; }
+.btn { display: inline-flex; align-items: center; gap: 10px; font: 500 14px/1 var(--f-act); letter-spacing: .03em; padding: 16px 24px; border-radius: 999px; border: 1px solid var(--ink); color: var(--ink); background: transparent; text-decoration: none; cursor: pointer; transition: transform .25s, background .25s, color .25s; }
+.btn:hover { transform: translateY(-2px); }
+.btn.primary { background: var(--ink); color: var(--bg); }
+
+/* Hero */
+.hero .wrap { display: grid; gap: 40px; padding-top: clamp(20px, 4vh, 48px); padding-bottom: clamp(48px, 9vh, 96px); }
+@media (min-width: 960px) { .hero .wrap { grid-template-columns: 1.05fr .95fr; align-items: center; } }
+.hero h1 { font-family: var(--f-dream); font-weight: 300; font-size: clamp(54px, 8.4vw, 132px); line-height: .92; letter-spacing: -.03em; margin: 18px 0 26px; }
+.hero h1 span { display: block; }
+.lede { font-size: clamp(19px, 1.8vw, 24px); line-height: 1.45; max-width: 40ch; }
+.lede em { font-family: var(--f-dream); font-size: 1.18em; color: var(--gold); font-weight: 400; }
+.hero .btns { margin-top: 34px; }
+.mark { width: 100%; max-width: 620px; aspect-ratio: 1; justify-self: center; position: relative; margin: 0; }
+.mark::before { content: ""; position: absolute; left: 12%; right: 12%; top: 4%; bottom: 20%; border-radius: 50%; background: radial-gradient(circle at 50% 45%, color-mix(in srgb, var(--gold-soft) 26%, transparent), transparent 70%); }
+.mark canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+/* The cutout's bottom edge follows the original round crop, so it fades into the page. */
+.mark img { position: absolute; left: 3%; bottom: 0; width: 94%; height: auto; -webkit-mask-image: linear-gradient(to bottom, #000 70%, transparent 95%); mask-image: linear-gradient(to bottom, #000 70%, transparent 95%); }
+@media (max-width: 959px) { .mark { order: -1; max-width: 360px; justify-self: center; margin-bottom: -18px; } }
+
+.proof { border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+.proof .wrap { display: grid; grid-template-columns: 1fr 1fr; }
+@media (min-width: 900px) { .proof .wrap { grid-template-columns: repeat(4, 1fr); } }
+.pf { padding: 22px 18px 22px 0; display: grid; gap: 2px; min-width: 0; }
+.pf b { font-family: var(--f-dream); font-weight: 300; font-size: clamp(30px, 3.2vw, 44px); line-height: 1.05; font-variant-numeric: lining-nums tabular-nums; }
+.pf span { font-size: 13px; color: var(--muted); }
+
+/* Sections */
+section { scroll-margin-top: 70px; }
+.sec { padding: clamp(80px, 14vh, 150px) 0; }
+.label { font-family: var(--f-mono); font-size: 11px; letter-spacing: .2em; text-transform: uppercase; color: var(--muted); margin-bottom: 18px; display: flex; gap: 12px; align-items: center; }
+.h2 { font-family: var(--f-dream); font-weight: 300; font-size: clamp(38px, 5.2vw, 80px); line-height: 1; letter-spacing: -.02em; max-width: 18ch; }
+.h2 em { color: var(--gold); }
+.sub { font-size: clamp(17px, 1.5vw, 20px); max-width: 54ch; margin-top: 20px; color: var(--muted); }
+
+/* Project 001 */
+.p-grid { display: grid; gap: clamp(28px, 5vw, 72px); margin-top: 20px; }
+@media (min-width: 960px) { .p-grid { grid-template-columns: .8fr 1.2fr; align-items: start; } }
+.num-big { font-family: var(--f-dream); font-weight: 300; font-size: clamp(120px, 20vw, 300px); line-height: .78; letter-spacing: -.04em; color: var(--gold); opacity: .85; }
+.p-aside { display: grid; gap: 22px; align-content: start; }
+.p-title { font-family: var(--f-dream); font-style: italic; font-weight: 400; font-size: clamp(36px, 4.4vw, 62px); line-height: 1; }
+.site { font-family: var(--f-mono); font-size: 12px; letter-spacing: .06em; color: var(--gold); text-decoration: none; border-bottom: 1px solid currentColor; justify-self: start; }
+.p-body { display: grid; gap: 26px; min-width: 0; }
+.p-why { font-family: var(--f-dream); font-size: clamp(22px, 2.2vw, 30px); line-height: 1.25; max-width: 36ch; }
+.p-why em { color: var(--gold); }
+.p-desc { max-width: 52ch; }
+.facts { display: grid; grid-template-columns: 1fr 1fr; border-top: 1px solid var(--line); }
+.fact { padding: 18px 16px 18px 0; border-bottom: 1px solid var(--line); display: grid; gap: 2px; min-width: 0; }
+.fact b { font-family: var(--f-dream); font-weight: 300; font-size: clamp(32px, 3.6vw, 52px); line-height: 1; font-variant-numeric: lining-nums tabular-nums; }
+.fact span { font-size: 13px; color: var(--muted); }
+.code { margin: 0; background: var(--code-bg); color: var(--code-ink); font-family: var(--f-mono); font-size: 12.5px; line-height: 1.7; padding: 18px 20px; overflow-x: auto; white-space: pre; border-radius: 2px; }
+.code .c { color: var(--code-dim); }
+.code .k { color: var(--gold-soft); }
+.status { display: flex; flex-wrap: wrap; gap: 6px 20px; font-size: 14px; color: var(--muted); align-items: center; }
+.status i { width: 7px; height: 7px; border-radius: 50%; background: var(--ok); display: inline-block; margin-right: 8px; box-shadow: 0 0 0 4px color-mix(in srgb, var(--ok) 20%, transparent); }
+.goal { font-family: var(--f-dream); font-style: italic; font-size: clamp(22px, 2.2vw, 30px); line-height: 1.25; border-left: 1.5px solid var(--gold); padding-left: 18px; max-width: 36ch; }
+.src { font-family: var(--f-mono); font-size: 11px; color: var(--muted); letter-spacing: .04em; }
+
+/* The builder */
+.alt { background: var(--surface); }
+.decisions { display: grid; margin-top: clamp(40px, 7vh, 72px); border-top: 1px solid var(--line); }
+@media (min-width: 820px) { .decisions { grid-template-columns: 1fr 1fr; column-gap: clamp(32px, 5vw, 80px); } }
+.dec { display: grid; grid-template-columns: 44px 1fr; gap: 4px 14px; padding: 26px 0; border-bottom: 1px solid var(--line); }
+.dec .n { font-family: var(--f-mono); font-size: 11px; color: var(--gold); padding-top: 9px; }
+.dec h3 { font-family: var(--f-dream); font-weight: 400; font-size: clamp(25px, 2.4vw, 33px); line-height: 1.08; }
+.dec p { grid-column: 2; font-size: 16px; max-width: 48ch; }
+.dec small { grid-column: 2; font-family: var(--f-mono); font-size: 11px; color: var(--muted); letter-spacing: .04em; margin-top: 6px; }
+.stack { margin-top: 32px; font-family: var(--f-mono); font-size: 12px; letter-spacing: .06em; color: var(--muted); }
+
+/* The rule */
+.rule .wrap { display: grid; gap: 30px; }
+@media (min-width: 900px) { .rule .wrap { grid-template-columns: auto 1fr; align-items: center; column-gap: clamp(40px, 7vw, 110px); } }
+.five { font-family: var(--f-dream); font-style: italic; font-weight: 300; font-size: clamp(150px, 22vw, 320px); line-height: .8; color: var(--gold); letter-spacing: -.04em; }
+.rule .h2 { max-width: 20ch; }
+.goals { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 26px; padding: 0; list-style: none; }
+.goals li { font-family: var(--f-mono); font-size: 11px; letter-spacing: .08em; border: 1px solid var(--line); border-radius: 999px; padding: 7px 12px; color: var(--muted); }
+
+/* Story teaser: a window onto the night of the story page. */
+.teaser { background: var(--night); color: var(--night-ink); position: relative; overflow: hidden; }
+.teaser::before { content: ""; position: absolute; left: 50%; top: 22%; width: 340px; height: 340px; margin: -170px 0 0 -170px; border-radius: 50%; background: radial-gradient(circle, rgba(255, 240, 210, .9) 0, rgba(246, 220, 170, .45) 3%, rgba(210, 165, 91, .1) 22%, rgba(210, 165, 91, 0) 60%); pointer-events: none; }
+.teaser .wrap { position: relative; text-align: center; display: grid; justify-items: center; gap: 22px; padding-top: clamp(150px, 26vh, 240px); padding-bottom: clamp(90px, 16vh, 160px); }
+.teaser .kicker { color: rgba(238, 228, 209, .6); }
+.teaser h2 { font-family: var(--f-dream); font-weight: 300; font-size: clamp(40px, 6vw, 92px); line-height: 1; letter-spacing: -.02em; max-width: 16ch; }
+.teaser h2 em { color: var(--gold-soft); }
+.teaser p { max-width: 50ch; color: rgba(238, 228, 209, .72); font-size: clamp(17px, 1.5vw, 19px); }
+.teaser .btn { border-color: var(--night-ink); color: var(--night-ink); margin-top: 10px; }
+.teaser .btn:hover { background: var(--night-ink); color: var(--night); }
+
+/* Contact */
+.doors { display: grid; gap: 14px; margin-top: clamp(40px, 7vh, 64px); }
+@media (min-width: 820px) { .doors { grid-template-columns: repeat(3, 1fr); } }
+.door { text-align: left; font: inherit; color: inherit; background: var(--surface); border: 1px solid var(--line); padding: 28px 24px 26px; display: grid; gap: 10px; cursor: pointer; transition: transform .3s, border-color .3s; }
+.door:hover { transform: translateY(-4px); border-color: var(--gold); }
+.door .t { font-family: var(--f-mono); font-size: 10.5px; letter-spacing: .18em; text-transform: uppercase; color: var(--gold); }
+.door h3 { font-family: var(--f-dream); font-weight: 400; font-size: clamp(28px, 2.8vw, 40px); line-height: 1; }
+.door p { font-size: 15px; color: var(--muted); }
+.door .go { font-size: 13px; font-weight: 500; letter-spacing: .03em; margin-top: 8px; }
+.note { font-size: 14px; color: var(--muted); margin-top: 18px; }
+
+footer { border-top: 1px solid var(--line); }
+footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 10px; padding-top: 28px; padding-bottom: calc(env(safe-area-inset-bottom, 0px) + 28px); font-family: var(--f-mono); font-size: 11px; color: var(--muted); letter-spacing: .04em; }
+
+/* Quiet reveal on scroll; content is visible without it. */
+@media (prefers-reduced-motion: no-preference) {
+  .js .rv { opacity: 0; transform: translateY(22px); transition: opacity .9s cubic-bezier(.2, .7, .2, 1), transform .9s cubic-bezier(.2, .7, .2, 1); transition-delay: var(--d, 0s); }
+  .js .rv.in { opacity: 1; transform: none; }
+}
+</style>
+</head>
+<body>
+
+<header class="top" id="top">
+  <div class="wrap">
+    <a class="brand" href="#hero">Salem Wachwacha</a>
+    <nav class="nav" aria-label="Sections">
+      <a class="hide-sm" href="#project">Work</a>
+      <a class="hide-sm" href="#builder">Builder</a>
+      <a href="story.html">My story</a>
+      <a class="pill" href="#contact">Contact</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+
+  <section class="hero" id="hero" aria-label="Introduction">
+    <div class="wrap">
+      <div>
+        <p class="kicker rv">Founder &amp; Full-Stack Engineer · Sousse, Tunisia</p>
+        <h1 class="rv" style="--d:.08s"><span>Salem</span><span>Wachwacha</span></h1>
+        <p class="lede rv" style="--d:.16s">Before the founder, there was <em>a child with a big dream.</em> A child who believed that one idea, brought to life, could change the reality of many people.</p>
+        <div class="btns rv" style="--d:.24s">
+          <a class="btn primary" href="#project">See project 001</a>
+          <a class="btn" href="story.html">Read the story</a>
+        </div>
+      </div>
+      <figure class="mark rv" id="portrait" style="--d:.2s">
+        <canvas id="mark" aria-hidden="true"></canvas>
+        <img src="img/salem.png" alt="Portrait of Salem Wachwacha" width="500" height="500" decoding="async" fetchpriority="high">
+      </figure>
+    </div>
+  </section>
+
+
+  <section class="sec" id="project" aria-label="Project 001">
+    <div class="wrap">
+      <h2 class="h2 rv">From vision to execution: building a platform where <em>food waste becomes revenue.</em></h2>
+      <div class="p-grid">
+        <div class="p-aside rv">
+          <p class="num-big" aria-hidden="true">001</p>
+          <h3 class="p-title">Too Fresh To Waste</h3>
+          <a class="site" href="https://toofreshtowaste.com" target="_blank" rel="noopener">toofreshtowaste.com ↗</a>
+        </div>
+        <div class="p-body">
+          <p class="p-why rv">So much good food thrown away in Tunisia, while families could afford less every month. A place where families eat well for less, <em>and where businesses make more revenue.</em></p>
+          <p class="p-desc rv">A marketplace that gives unsold food a second life: shops sell what is left at a fair price, people eat well for less, and 5% of the platform's share goes to families in need.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec alt" id="builder" aria-label="The builder">
+    <div class="wrap">
+      <p class="label rv">The builder</p>
+      <h2 class="h2 rv">Self-taught. <em>So the work has to speak.</em></h2>
+      <p class="sub rv">Every line of Too Fresh To Waste was designed and written from scratch. Some of the decisions behind it, and why.</p>
+      <div class="decisions">
+        <div class="dec rv"><span class="n">01</span><h3>One codebase, three apps</h3><p>The server, the website and the Android app live in one repository and share their types, so a rule is written once and every app follows it.</p><small>Turborepo · pnpm · TypeScript</small></div>
+        <div class="dec rv"><span class="n">02</span><h3>The 5% is code, not a promise</h3><p>The server computes every donation itself, from the platform's share of each order. Nobody types it in by hand.</p><small>donations.service.ts</small></div>
+        <div class="dec rv"><span class="n">03</span><h3>Sign-in keys that cannot be forged</h3><p>Tokens are signed with asymmetric keys. Only the server holds the private one; anything that checks a token holds a key that can create nothing.</p><small>ES256</small></div>
+        <div class="dec rv"><span class="n">04</span><h3>Tested on a real database</h3><p>Database tests run against a real MongoDB replica set, not imitations of it, so they fail where production would.</p><small>1,051 test files · Jest</small></div>
+        <div class="dec rv"><span class="n">05</span><h3>Tests that are tested</h3><p>Mutation testing breaks the code on purpose, to prove the tests would notice.</p><small>StrykerJS</small></div>
+        <div class="dec rv"><span class="n">06</span><h3>Arabic from day one</h3><p>English, French and Arabic, right to left included, on the website and in the app.</p><small>en · fr · ar</small></div>
+      </div>
+      <p class="stack rv">TypeScript · NestJS 11 · Next.js 16 · React Native 0.87 · MongoDB · Redis</p>
+    </div>
+  </section>
+
+  <section class="sec rule" id="rule" aria-label="The rule">
+    <div class="wrap">
+      <p class="five rv" aria-hidden="true">5%</p>
+      <div>
+        <p class="label rv">The mission</p>
+        <h2 class="h2 rv">Every project gives <em>5% of what it earns.</em></h2>
+        <p class="sub rv">To children, to women, to the elderly. So a child can study and stay in school, a parent can find work, and a family can leave poverty behind. In Too Fresh To Waste, the 5% funds these goals, in this order:</p>
+        <ul class="goals rv" aria-label="Donation goals, in order">
+          <li>T-shirts</li><li>Pants</li><li>Shoes</li><li>Children's studies</li><li>Medicine</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="teaser" id="story" aria-label="The story">
+    <div class="wrap">
+      <p class="kicker rv">The story behind it</p>
+      <h2 class="rv">From 550 dinars a month <em>to project 001.</em></h2>
+      <p class="rv">I left school in ninth grade, worked as an electrician, and learned to code while living on 100 dinars a month. This is how the first project came to be, told the way it happened.</p>
+      <a class="btn rv" href="story.html">Read the story →</a>
+    </div>
+  </section>
+
+  <section class="sec" id="contact" aria-label="Contact">
+    <div class="wrap">
+      <p class="label rv">What comes next</p>
+      <h2 class="h2 rv">This is only the beginning <em>of a series of projects.</em></h2>
+      <p class="sub rv">Each one will give 5% of what it earns. None of them can be built alone.</p>
+      <div class="doors">
+        <button class="door rv" type="button" data-door><span class="t">Partner</span><h3>Open a door</h3><p>A market, a network, a skill the next project needs.</p><span class="go">Partner with Salem →</span></button>
+        <button class="door rv" type="button" data-door style="--d:.06s"><span class="t">Invest</span><h3>Back the road</h3><p>Help Too Fresh To Waste grow, and the projects that follow it.</p><span class="go">Talk about investing →</span></button>
+        <button class="door rv" type="button" data-door style="--d:.12s"><span class="t">Build</span><h3>Build together</h3><p>Engineers, designers, dreamers who act.</p><span class="go">Join the next project →</span></button>
+      </div>
+      <p class="note" id="doorNote" hidden>On the real site each door opens a short form that reaches Salem directly.</p>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>Salem Wachwacha · Sousse, Tunisia</span>
+    <span>Every figure is dated and sourced · <a href="story.html">My story</a></span>
+  </div>
+</footer>
+
+<script>
+(function () {
+  var root = document.documentElement;
+  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  root.classList.add('js');
+  var clamp = function (v, a, b) { return Math.min(b, Math.max(a, v)); };
+  var ease = function (t) { return t < .5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2; };
+
+  var top = document.getElementById('top');
+  var onScroll = function () { top.classList.toggle('scrolled', window.scrollY > 8); };
+  window.addEventListener('scroll', onScroll, { passive: true }); onScroll();
+
+  document.querySelectorAll('[data-door]').forEach(function (b) {
+    b.addEventListener('click', function () { document.getElementById('doorNote').hidden = false; });
+  });
+
+  // Reveal and count-up (final values are already in the markup).
+  var rv = document.querySelectorAll('.rv');
+  if (reduce || !('IntersectionObserver' in window)) {
+    rv.forEach(function (el) { el.classList.add('in'); });
+  } else {
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (en) {
+        if (!en.isIntersecting) return;
+        en.target.classList.add('in'); io.unobserve(en.target);
+        en.target.querySelectorAll('[data-count]').forEach(function (el) {
+          var end = +el.dataset.count, t0 = performance.now();
+          (function tick(now) {
+            var k = ease(clamp((now - t0) / 1500, 0, 1));
+            el.textContent = Math.round(end * k).toLocaleString('en-US');
+            if (k < 1) requestAnimationFrame(tick);
+          })(t0);
+        });
+      });
+    }, { threshold: .2, rootMargin: '0px 0px -6% 0px' });
+    rv.forEach(function (el) { io.observe(el); });
+  }
+
+  // The halo behind the portrait: points of light that gather into a rising sun, the dawn of the story page.
+  var fig = document.getElementById('portrait');
+  var cv = document.getElementById('mark');
+  var ctx = cv.getContext('2d');
+  var S = 0, DPR = 1, pts = [], t0 = 0, visible = true, mx = -999, my = -999;
+  function build() {
+    DPR = Math.min(window.devicePixelRatio || 1, 2);
+    S = cv.clientWidth || 300;
+    cv.width = Math.round(S * DPR); cv.height = Math.round(S * DPR);
+    ctx.setTransform(DPR, 0, 0, DPR, 0, 0);
+    var next = [], n = Math.round(S * 1.6), cx = S / 2, cy = S * .42, R = S * .4;
+    for (var i = 0; i < n; i++) {
+      var ang = Math.random() * 6.283, band = Math.pow(Math.random(), 2.2);
+      var r = R * (1 - band * .55) + (Math.random() - .5) * S * .012;
+      next.push({ tx: cx + Math.cos(ang) * r, ty: cy + Math.sin(ang) * r, sx: Math.random() * S, sy: Math.random() * S, a: (.35 + Math.random() * .65) * (1 - band * .7), ph: Math.random() * 6.283, sp: .5 + Math.random() * 1.5, s: .9 + Math.random() * 1.3 });
+    }
+    pts = next; t0 = performance.now();
+  }
+  function draw(t) {
+    var gold = getComputedStyle(root).getPropertyValue('--gold').trim() || '#9A6B28';
+    ctx.clearRect(0, 0, S, S); ctx.fillStyle = gold;
+    var k = reduce ? 1 : ease(clamp((t - t0 - 500) / 2600, 0, 1));
+    for (var i = 0; i < pts.length; i++) {
+      var p = pts[i];
+      var x = p.sx + (p.tx - p.sx) * k + Math.sin(t * .0004 * p.sp + p.ph) * 1.2;
+      var y = p.sy + (p.ty - p.sy) * k;
+      var dx = x - mx, dy = y - my, dd = dx * dx + dy * dy;
+      if (dd < 3600) { var d = Math.sqrt(dd) || 1, f = 1 - d / 60; x += dx / d * f * 10; y += dy / d * f * 10; }
+      ctx.globalAlpha = p.a * (reduce ? .85 : .55 + .45 * Math.sin(t * .0016 * p.sp + p.ph));
+      ctx.fillRect(x - p.s / 2, y - p.s / 2, p.s, p.s);
+    }
+    ctx.globalAlpha = 1;
+  }
+  function loop(t) { if (visible && !document.hidden) draw(t); if (!reduce) requestAnimationFrame(loop); }
+  build();
+  var rt = null;
+  window.addEventListener('resize', function () { clearTimeout(rt); rt = setTimeout(function () { build(); if (reduce) draw(performance.now()); }, 150); });
+  fig.addEventListener('pointermove', function (e) { var r = cv.getBoundingClientRect(); mx = e.clientX - r.left; my = e.clientY - r.top; });
+  fig.addEventListener('pointerleave', function () { mx = my = -999; });
+  if ('IntersectionObserver' in window) new IntersectionObserver(function (en) { visible = en[0].isIntersecting; }).observe(cv);
+  if (reduce) { draw(performance.now()); } else requestAnimationFrame(loop);
+})();
+</script>
+
+</body></html>
